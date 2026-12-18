@@ -85,7 +85,7 @@ With one more week, inspect a stratified sample of noisy training labels, build 
 - Fine-tuning/evaluation libraries: Hugging Face Transformers, Datasets, and PEFT; cite the versions and documentation used in the final environment record.
 - AI coding assistant: ChatGPT assisted with scaffolding/debugging and drafted the initial 30-row error categories; the researcher manually verified the sample. This assistance is disclosed here.
 - Resume: [Aryan Raj](https://drive.google.com/file/d/1z4z3okYuc9k3TEnuiGuAacLVjPhozGca/view)
-- Public GitHub repository: **TO ADD**
+- Public GitHub repository: [spacewhale-zion/hindi-ner-naamapadam](https://github.com/spacewhale-zion/hindi-ner-naamapadam)
 - Hugging Face model repository: **TO CREATE / ADD**
 - Hugging Face processed dataset repository: **TO CREATE / ADD**
 

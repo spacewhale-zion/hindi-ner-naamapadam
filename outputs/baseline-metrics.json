@@ -1,0 +1,19 @@
+{
+  "scores": {
+    "PER": {"tp": 27, "fp": 536, "fn": 763, "precision": 0.047957371225577264, "recall": 0.03417721518987342, "f1": 0.03991130820399113},
+    "ORG": {"tp": 33, "fp": 578, "fn": 492, "precision": 0.054009819967266774, "recall": 0.06285714285714286, "f1": 0.058098591549295774},
+    "LOC": {"tp": 51, "fp": 439, "fn": 563, "precision": 0.10408163265306122, "recall": 0.08306188925081433, "f1": 0.09239130434782607},
+    "ALL": {"tp": 111, "fp": 1553, "fn": 1818, "precision": 0.06670673076923077, "recall": 0.05754276827371695, "f1": 0.06178680768160312}
+  },
+  "bootstrap_95pct_f1_ci": {
+    "PER": [0.025769506084466716, 0.056782334384858045],
+    "ORG": [0.04025617566331199, 0.0779467680608365],
+    "LOC": [0.06409048067860508, 0.12347988774555659],
+    "ALL": [0.04958677685950413, 0.07512279687951459]
+  },
+  "bootstrap_seed": 42,
+  "bootstrap_iterations": 1000,
+  "invalid_output_fraction": 0.0,
+  "rows": 867,
+  "matching": "exact entity text after whitespace normalization; duplicates counted as multisets; invalid output predicts no entities"
+}

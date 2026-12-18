@@ -27,6 +27,7 @@ Run the Kaggle notebook in `kaggle/` with Internet and a GPU enabled. Use the ex
 ## Remaining submission details
 
 - Resume: [Aryan Raj](https://drive.google.com/file/d/1z4z3okYuc9k3TEnuiGuAacLVjPhozGca/view)
+- GitHub: [spacewhale-zion/hindi-ner-naamapadam](https://github.com/spacewhale-zion/hindi-ner-naamapadam)
 - Hugging Face model repository: **add URL after publication**
 - Hugging Face processed dataset repository: **add URL after publication**
 
