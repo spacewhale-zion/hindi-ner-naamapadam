@@ -92,10 +92,15 @@ With one more week, inspect a stratified sample of noisy training labels, build 
 
 ## Reproduction checklist
 
-1. Restore the prepared train/validation JSONL and run audit/preparation with the documented seed and overlap rules.
-2. Score the base model on the official test split and score the saved predictions with `score_saved_predictions.py`.
-3. Train the 12,000-row run using `configs/local-gtx1650.json`; the 3,000-row config is `ablation-config.json`.
-4. Select checkpoints by validation loss and generate test predictions only after selection.
-5. Run the same scorer for each prediction file. Save all configs, metrics JSON, predictions, logs, and model/data cards with the published repositories.
+From the repository root in the Kaggle notebook environment, install the pinned requirements and compatibility fix described in `kaggle/README.md`, then run the notebook cells in order. The notebook performs the audit, deterministic data preparation, baseline evaluation, training with validation-loss checkpoint selection, final prediction generation, and review-file generation. To regenerate and score predictions from the published full adapter after restoring the prepared data files, run:
+
+```bash
+python scripts/evaluate.py --adapter outputs/adapter --output outputs/predictions.jsonl
+python scripts/score_saved_predictions.py --predictions outputs/predictions.jsonl --output outputs/rescored_metrics.json
+```
+
+The first command loads the official Hindi test split, generates one JSON line per row in test order, and writes its metrics; the second independently scores that saved file. For the 3,000-row ablation, use `ablation-config.json` for training and `outputs/ablation_adapter` for evaluation. The configs, saved adapters, predictions, metrics, preparation files, and data/model cards are included with this repository.
+
+The base-model Hub revision used for training and the Kaggle saved-version identifier were not retained, so an exact bit-for-bit rerun cannot be guaranteed. See the reproducibility limitations above.
 
 **Before submission:** ensure the report's commands match the published code and artifacts, then submit the three public repository links and resume link through the assessment form.
