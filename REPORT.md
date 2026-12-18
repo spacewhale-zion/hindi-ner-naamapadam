@@ -41,7 +41,7 @@ These counts are occurrences in the sampled 12,000 rows, not confirmed error cou
 
 The model was selected to fit the under-2B parameter limit and Kaggle's available VRAM. The Qwen2.5 model card describes a 0.5B family member and multilingual support; the model card lists Apache-2.0. The instruction-tuned model was used with a prompt requiring JSON containing an `entities` list. [Model card](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct)
 
-Using the Qwen base model's `tokenizer.json` from its Hugging Face repository and all 867 original Hindi test sentences (dataset tokens joined with spaces), sentence-only token length averaged **102.36 tokens** (median 93; range 0–448). Prompt plus sentence averaged **136.84 tokens**, matching the inference log. The script `scripts/tokenizer_cost.py` reproduces this measurement when passed that tokenizer JSON and the downloaded Hindi dataset archive. The adapter directory also contains a tokenizer JSON, but its lower-level tokenizer-library count differs slightly; the reported measurement uses the base tokenizer file whose prompt-inclusive count matches the evaluator.
+Using the Qwen base model's `tokenizer.json` from its Hugging Face repository and all 867 original Hindi test sentences (dataset tokens joined with spaces), sentence-only token length averaged **102.36 tokens** (median 93; range 0-448). The source dataset averages 22.94 whitespace tokens per sentence, so the tokenizer uses **4.46 subword tokens per source token** overall. This indicates notable fragmentation of Hindi words and a real context/compute cost; tokenizer efficiency was not compared against another model. Prompt plus sentence averaged **136.84 tokens**, matching the inference log. The script `scripts/tokenizer_cost.py` reproduces this measurement when passed that tokenizer JSON and the downloaded Hindi dataset archive. The adapter directory also contains a tokenizer JSON, but its lower-level tokenizer-library count differs slightly; the reported measurement uses the base tokenizer file whose prompt-inclusive count matches the evaluator.
 
 ## Test results
 
@@ -63,12 +63,12 @@ Only training subset size changed: 12,000 versus 3,000 examples. The model, seed
 
 The fine-tuned model had 723 test rows with at least one entity-level error. An AI-assisted first-pass review categorized a reproducible 30-row sample; the researcher manually verified the sample. Categories: span/boundary errors 13, type confusions 8, missed entities 4, and spurious entities 5. Example patterns include names split into pieces, contextual words absorbed into entity spans, people mislabeled as locations/organizations, omitted entities, and ordinary words incorrectly emitted as entities.
 
-The verified row-level review is in `manual_error_review_30.csv`. AI assistance drafted the initial categories; the researcher checked them. Proposed fixes include stronger span-aware targets, improved instruction and JSON constraints, targeted examples for person/location/organization distinctions, and training-label review. These are hypotheses, not tested interventions.
+The verified row-level review is in `manual_error_review_30.csv`. AI assistance drafted the initial categories; the researcher checked them. Proposed fixes by category: span/boundary errors could be addressed with span-aware examples and stricter copy-from-sentence constraints; type confusions with contrastive examples for PER/ORG/LOC in context; missed entities with more coverage of rare names and a higher-recall training objective; spurious entities with hard negative examples and confidence thresholds; malformed JSON with constrained decoding or schema validation. These are hypotheses, not tested interventions.
 
 ## Cost, failures, and limitations
 
 - Full model inference over 867 test sentences: 2,339 seconds (~39 min); ablation inference: 2,519 seconds (~42 min).
-- Average logged prompt-plus-sentence input length: 136.84 tokenizer tokens. Sentence-only length remains to be measured.
+- Sentence-only tokenizer length: 102.36 mean subword tokens per test sentence and 4.46 subwords per source dataset token; prompt-inclusive length: 136.84 tokens.
 - The baseline generated 0% invalid JSON; the full and ablation models generated 5.54% and 6.46% invalid outputs.
 - Training took about 8 h 35 min for the full run and 2 h for the ablation. No peak-memory number was saved.
 - Kaggle's environment required pinning `datasets==3.6.0` to load the dataset's legacy script and uninstalling an incompatible bundled `torchao` version for PEFT LoRA. These compatibility fixes and failures should be retained in the reproduction notes.

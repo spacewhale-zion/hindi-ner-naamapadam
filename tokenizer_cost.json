@@ -7,9 +7,14 @@
     "min_tokens": 0,
     "max_tokens": 448
   },
+  "source_dataset_tokens": {
+    "mean_per_sentence": 22.94463667820069,
+    "total": 19893
+  },
+  "subword_tokens_per_source_token": 4.461217513698286,
   "prompt_plus_sentence": {
     "mean_tokens": 136.83621683967704,
     "median_tokens": 127
   },
-  "method": "Tokenize each test sentence formed by joining the original dataset tokens with one space; prompt-inclusive count uses evaluation prompt, before generation."
+  "method": "Tokenize each test sentence formed by joining the original dataset tokens with one space; prompt-inclusive count uses evaluation prompt, before generation. Subword tokens per source token is the total sentence-only tokenizer length divided by the total original dataset tokens."
 }
