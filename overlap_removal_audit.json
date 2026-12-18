@@ -1,0 +1,11 @@
+{
+  "method": "same precedence as prepare_data.py: remove test overlaps first, then within-split duplicates, then train rows overlapping decontaminated validation; exact SHA256 of space-joined source tokens",
+  "removal_rows": {
+    "validation_test_overlap_rows": 357,
+    "validation_duplicate_rows": 5,
+    "train_validation_overlap_rows": 670,
+    "train_duplicate_rows_after_test_filter": 22482,
+    "train_test_overlap_rows": 20,
+    "train_rows_removed_total": 23172
+  }
+}

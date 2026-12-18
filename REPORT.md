@@ -27,7 +27,7 @@ The dataset card describes machine-projected training and validation labels and 
 
 The current dataset card's Hindi split table reports 437 test examples and its example/fields use `words` and `ner`; the downloaded dataset instead yielded 867 test rows and `tokens`/`ner_tags`. The assessment PDF also states 867. This mismatch should be reported as a dataset-card discrepancy, with the observed schema and counts used for the experiment. [Naamapadam dataset card](https://huggingface.co/datasets/ai4bharat/naamapadam)
 
-The audit found 22,613 excess duplicate train rows, 5 excess duplicate validation rows, and 3 excess duplicate test rows. Unique exact-sentence overlaps were train/test 16, train/validation 559, and validation/test 357. Preparation removed 20 train rows overlapping test, 357 validation rows overlapping test, 5 duplicate validation rows, and 23,152 train rows that were duplicate or overlapped validation. The larger train removal includes duplicate occurrences and validation overlap; counts are row removals, whereas the audit cross-split figure is a count of unique sentence strings.
+The audit found 22,613 excess duplicate train rows, 5 excess duplicate validation rows, and 3 excess duplicate test rows. Unique exact-sentence overlaps were train/test 16, train/validation 559, and validation/test 357. Preparation removed these disjoint row counts in order: 20 train rows overlapping test; 22,482 duplicate train rows after test filtering; 670 train rows overlapping the decontaminated validation set; 357 validation rows overlapping test; and 5 duplicate validation rows. Thus the combined non-test train removal is 23,152 rows and the total train removal is 23,172. Counts are sequential row removals, whereas the audit cross-split figure is a count of unique sentence strings.
 
 The prepared run used a deterministic seed-42 shuffle, reserved validation first, selected the first 12,000 eligible train rows and 1,000 validation rows, and never exported test rows to training files. The ablation used the first 3,000 rows of the same shuffled prepared training file. The test sentences were read only to decontaminate train/validation; test labels were not used for fitting or checkpoint selection.
 
@@ -47,11 +47,11 @@ Using the Qwen base model's `tokenizer.json` from its Hugging Face repository an
 
 Entity matching is exact entity-string match after whitespace normalization. Duplicate entities are counted as multisets. A malformed output is counted as invalid and contributes no predicted entities. Each evaluation used all 867 test rows and 1,000 bootstrap resamples with seed 42.
 
-| System | PER P/R/F1 | ORG P/R/F1 | LOC P/R/F1 | Overall P/R/F1 | Overall 95% bootstrap F1 CI | Invalid JSON |
+| System | PER P/R/F1 (95% F1 CI) | ORG P/R/F1 (95% F1 CI) | LOC P/R/F1 (95% F1 CI) | Overall P/R/F1 (95% F1 CI) | Invalid JSON |
 |---|---:|---:|---:|---:|---:|---:|
-| Base prompted model | 0.048 / 0.034 / 0.040 | 0.054 / 0.063 / 0.058 | 0.104 / 0.083 / 0.092 | 0.067 / 0.058 / 0.062 | 0.050–0.075 | 0.00% |
-| LoRA, 12,000 train rows | 0.547 / 0.316 / 0.401 | 0.252 / 0.337 / 0.288 | 0.409 / 0.480 / 0.442 | 0.384 / 0.374 / 0.379 | 0.355–0.405 | 5.54% |
-| LoRA, 3,000 train rows (ablation) | 0.359 / 0.187 / 0.246 | 0.153 / 0.274 / 0.196 | 0.301 / 0.347 / 0.322 | 0.245 / 0.262 / 0.253 | 0.233–0.277 | 6.46% |
+| Base prompted model | 0.048 / 0.034 / 0.040 (0.026–0.057) | 0.054 / 0.063 / 0.058 (0.040–0.078) | 0.104 / 0.083 / 0.092 (0.064–0.123) | 0.067 / 0.058 / 0.062 (0.050–0.075) | 0.00% |
+| LoRA, 12,000 train rows | 0.547 / 0.316 / 0.401 (0.359–0.449) | 0.252 / 0.337 / 0.288 (0.250–0.327) | 0.409 / 0.480 / 0.442 (0.399–0.483) | 0.384 / 0.374 / 0.379 (0.355–0.405) | 5.54% |
+| LoRA, 3,000 train rows (ablation) | 0.359 / 0.187 / 0.246 (0.211–0.291) | 0.153 / 0.274 / 0.196 (0.167–0.229) | 0.301 / 0.347 / 0.322 (0.284–0.364) | 0.245 / 0.262 / 0.253 (0.233–0.277) | 6.46% |
 
 The full run's overall F1 was 0.317 higher than the base prompted model and 0.126 higher than the 3,000-row ablation. The non-overlapping marginal bootstrap intervals support a clear difference on this test set, but paired bootstrap intervals for the score differences were not computed. Report the one-seed limitation.
 
@@ -83,7 +83,7 @@ With one more week, inspect a stratified sample of noisy training labels, build 
 
 - Dataset and task: [AI4Bharat Naamapadam](https://huggingface.co/datasets/ai4bharat/naamapadam); Mhaske et al., [Naamapadam paper](https://arxiv.org/abs/2212.10168).
 - Model: [Qwen2.5-0.5B-Instruct model card](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct).
-- Fine-tuning/evaluation libraries: Hugging Face Transformers, Datasets, and PEFT; cite the versions and documentation used in the final environment record.
+- Fine-tuning/evaluation libraries: [Transformers](https://huggingface.co/docs/transformers), [Datasets](https://huggingface.co/docs/datasets), [PEFT](https://huggingface.co/docs/peft), and [Accelerate](https://huggingface.co/docs/accelerate); run versions are listed above.
 - AI coding assistant: ChatGPT assisted with scaffolding/debugging and drafted the initial 30-row error categories; the researcher manually verified the sample. This assistance is disclosed here.
 - Resume: [Aryan Raj](https://drive.google.com/file/d/1z4z3okYuc9k3TEnuiGuAacLVjPhozGca/view)
 - Public GitHub repository: [spacewhale-zion/hindi-ner-naamapadam](https://github.com/spacewhale-zion/hindi-ner-naamapadam)

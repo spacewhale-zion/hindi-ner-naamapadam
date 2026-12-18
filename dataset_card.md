@@ -27,7 +27,7 @@ Fine-tuned adapter and results: [Qwen2.5 Hindi NER model](https://huggingface.co
 
 1. Loaded the Hindi config and joined source tokens with one space.
 2. Hashed joined sentence strings for exact duplicate and cross-split overlap checks.
-3. Removed train rows overlapping test (20), validation rows overlapping test (357), duplicate validation rows (5), and train rows duplicated or overlapping validation (23,152 row removals).
+3. Removed train rows overlapping test (20), then duplicate train rows (22,482), then train rows overlapping the decontaminated validation set (670); also removed validation/test overlap rows (357) and duplicate validation rows (5). The 22,482 and 670 train counts are disjoint sequential rules.
 4. Reserved validation before selecting train; shuffled eligible rows deterministically with seed 42; selected 12,000 train and 1,000 validation rows.
 5. Converted BIO tags to entity spans and JSON entities.
 
