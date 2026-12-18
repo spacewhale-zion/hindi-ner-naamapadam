@@ -14,6 +14,8 @@ size_categories:
 
 Built from [`ai4bharat/naamapadam`, config `hi`](https://huggingface.co/datasets/ai4bharat/naamapadam), CC0-1.0. The source contains machine-projected train/validation labels and a manually labeled test split. This repository publishes only processed training and validation examples; no test examples or labels are included.
 
+Fine-tuned adapter and results: [Qwen2.5 Hindi NER model](https://huggingface.co/SpaceWhaleZion/qwen2.5-0.5b-hindi-ner-naamapadam). Code and report: [GitHub repository](https://github.com/spacewhale-zion/hindi-ner-naamapadam).
+
 ## Files and fields
 
 - `train.jsonl`: 12,000 rows.

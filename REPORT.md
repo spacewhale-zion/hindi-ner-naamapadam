@@ -86,8 +86,8 @@ With one more week, inspect a stratified sample of noisy training labels, build 
 - AI coding assistant: ChatGPT assisted with scaffolding/debugging and drafted the initial 30-row error categories; the researcher manually verified the sample. This assistance is disclosed here.
 - Resume: [Aryan Raj](https://drive.google.com/file/d/1z4z3okYuc9k3TEnuiGuAacLVjPhozGca/view)
 - Public GitHub repository: [spacewhale-zion/hindi-ner-naamapadam](https://github.com/spacewhale-zion/hindi-ner-naamapadam)
-- Hugging Face model repository: **TO CREATE / ADD**
-- Hugging Face processed dataset repository: **TO CREATE / ADD**
+- Hugging Face model repository: [SpaceWhaleZion/qwen2.5-0.5b-hindi-ner-naamapadam](https://huggingface.co/SpaceWhaleZion/qwen2.5-0.5b-hindi-ner-naamapadam)
+- Hugging Face processed dataset repository: [SpaceWhaleZion/naamapadam-hi-ner-12k-processed](https://huggingface.co/datasets/SpaceWhaleZion/naamapadam-hi-ner-12k-processed)
 
 ## Reproduction checklist
 
@@ -97,4 +97,4 @@ With one more week, inspect a stratified sample of noisy training labels, build 
 4. Select checkpoints by validation loss and generate test predictions only after selection.
 5. Run the same scorer for each prediction file. Save all configs, metrics JSON, predictions, logs, and model/data cards with the published repositories.
 
-**Before submission:** replace every `TO COMPLETE`/`TO ADD` item, preserve the Kaggle environment/version record, create the public repositories, add the resume link, and ensure the report's commands match the final published code and artifacts.
+**Before submission:** replace remaining `TO COMPLETE` items, preserve the Kaggle environment/version record, and ensure the report's commands match the published code and artifacts.

@@ -28,7 +28,7 @@ Run the Kaggle notebook in `kaggle/` with Internet and a GPU enabled. Use the ex
 
 - Resume: [Aryan Raj](https://drive.google.com/file/d/1z4z3okYuc9k3TEnuiGuAacLVjPhozGca/view)
 - GitHub: [spacewhale-zion/hindi-ner-naamapadam](https://github.com/spacewhale-zion/hindi-ner-naamapadam)
-- Hugging Face model repository: **add URL after publication**
-- Hugging Face processed dataset repository: **add URL after publication**
+- Hugging Face model adapter: [SpaceWhaleZion/qwen2.5-0.5b-hindi-ner-naamapadam](https://huggingface.co/SpaceWhaleZion/qwen2.5-0.5b-hindi-ner-naamapadam)
+- Hugging Face processed dataset: [SpaceWhaleZion/naamapadam-hi-ner-12k-processed](https://huggingface.co/datasets/SpaceWhaleZion/naamapadam-hi-ner-12k-processed)
 
 The training-label noise examples are candidate projection errors, not adjudicated error rates. The 30-row test error sample was manually verified by the researcher after AI-assisted initial categorization; AI assistance is disclosed in the report.
