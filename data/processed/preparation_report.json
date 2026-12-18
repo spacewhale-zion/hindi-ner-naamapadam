@@ -1,0 +1,18 @@
+{
+  "source_rows": {
+    "train": 985787,
+    "test": 867,
+    "validation": 13460
+  },
+  "selected_rows": {
+    "validation": 1000,
+    "train": 12000
+  },
+  "removed_rows": {
+    "train_test_overlap": 20,
+    "train_duplicate_or_val_overlap": 23152,
+    "validation_test_overlap": 357,
+    "validation_duplicates": 5
+  },
+  "method": "sentence SHA256 exact match after token-space joining; deterministic shuffle seed 42; validation reserved before train; test labels never read"
+}

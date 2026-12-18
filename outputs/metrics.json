@@ -1,0 +1,61 @@
+{
+  "scores": {
+    "PER": {
+      "tp": 250,
+      "fp": 207,
+      "fn": 540,
+      "precision": 0.5470459518599562,
+      "recall": 0.31645569620253167,
+      "f1": 0.40096230954290296
+    },
+    "ORG": {
+      "tp": 177,
+      "fp": 526,
+      "fn": 348,
+      "precision": 0.25177809388335703,
+      "recall": 0.33714285714285713,
+      "f1": 0.28827361563517917
+    },
+    "LOC": {
+      "tp": 295,
+      "fp": 427,
+      "fn": 319,
+      "precision": 0.4085872576177285,
+      "recall": 0.4804560260586319,
+      "f1": 0.4416167664670658
+    },
+    "ALL": {
+      "tp": 722,
+      "fp": 1160,
+      "fn": 1207,
+      "precision": 0.383634431455898,
+      "recall": 0.3742871954380508,
+      "f1": 0.3789031750196798
+    }
+  },
+  "bootstrap_95pct_f1_ci": {
+    "PER": [
+      0.35922330097087385,
+      0.4492875104777871
+    ],
+    "ORG": [
+      0.25,
+      0.32712550607287444
+    ],
+    "LOC": [
+      0.39851301115241633,
+      0.4830079537237889
+    ],
+    "ALL": [
+      0.3547433485622144,
+      0.4052356020942408
+    ]
+  },
+  "bootstrap_seed": 42,
+  "bootstrap_iterations": 1000,
+  "invalid_output_fraction": 0.05536332179930796,
+  "rows": 867,
+  "avg_input_tokens": 136.83621683967704,
+  "gpu_inference_seconds": 2339.1582686030015,
+  "matching": "exact entity text after whitespace normalization; duplicates counted as multisets; invalid output predicts no entities"
+}

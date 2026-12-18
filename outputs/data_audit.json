@@ -1,0 +1,65 @@
+{
+  "observed_counts": {
+    "train": 985787,
+    "test": 867,
+    "validation": 13460
+  },
+  "schema": {
+    "train": {
+      "tokens": "Sequence(feature=Value(dtype='string', id=None), length=-1, id=None)",
+      "ner_tags": "Sequence(feature=ClassLabel(names=['O', 'B-PER', 'I-PER', 'B-ORG', 'I-ORG', 'B-LOC', 'I-LOC'], id=None), length=-1, id=None)"
+    },
+    "test": {
+      "tokens": "Sequence(feature=Value(dtype='string', id=None), length=-1, id=None)",
+      "ner_tags": "Sequence(feature=ClassLabel(names=['O', 'B-PER', 'I-PER', 'B-ORG', 'I-ORG', 'B-LOC', 'I-LOC'], id=None), length=-1, id=None)"
+    },
+    "validation": {
+      "tokens": "Sequence(feature=Value(dtype='string', id=None), length=-1, id=None)",
+      "ner_tags": "Sequence(feature=ClassLabel(names=['O', 'B-PER', 'I-PER', 'B-ORG', 'I-ORG', 'B-LOC', 'I-LOC'], id=None), length=-1, id=None)"
+    }
+  },
+  "within_split_duplicates": {
+    "train": 22613,
+    "test": 3,
+    "validation": 5
+  },
+  "cross_split_overlap": {
+    "train:test": 16,
+    "train:validation": 559,
+    "test:validation": 357
+  },
+  "tag_counts": {
+    "train": {
+      "O": 18099478,
+      "B-PER": 767003,
+      "I-PER": 712403,
+      "B-ORG": 686388,
+      "I-ORG": 825713,
+      "B-LOC": 731183,
+      "I-LOC": 207240
+    },
+    "test": {
+      "O": 16513,
+      "B-PER": 788,
+      "I-PER": 747,
+      "B-ORG": 521,
+      "I-ORG": 512,
+      "B-LOC": 613,
+      "I-LOC": 199
+    },
+    "validation": {
+      "O": 249634,
+      "B-PER": 10549,
+      "I-PER": 9870,
+      "B-ORG": 9735,
+      "I-ORG": 11506,
+      "B-LOC": 10209,
+      "I-LOC": 2779
+    }
+  },
+  "samples": {
+    "train": [],
+    "test": [],
+    "validation": []
+  }
+}
