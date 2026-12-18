@@ -32,3 +32,5 @@ Run the Kaggle notebook in `kaggle/` with Internet and a GPU enabled. The record
 - Hugging Face processed dataset: [SpaceWhaleZion/naamapadam-hi-ner-12k-processed](https://huggingface.co/datasets/SpaceWhaleZion/naamapadam-hi-ner-12k-processed)
 
 The training-label noise examples are candidate projection errors, not adjudicated error rates. The 30-row test error sample was manually verified by the researcher after AI-assisted initial categorization; AI assistance is disclosed in the report.
+
+The adapter metadata does not pin a base-model commit, and the Kaggle saved-version identifier was not retained; see the report's reproducibility limitations.

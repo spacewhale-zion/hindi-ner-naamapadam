@@ -1,6 +1,6 @@
 # Hindi Named Entity Extraction: Data, Fine-Tuning, and Evaluation
 
-**Status:** Results draft from the Kaggle runs. Items marked **TO COMPLETE** require verification or artifacts before submission. This draft reports only measurements present in the saved outputs or run logs.
+**Status:** Results from the Kaggle runs. The base-model revision and saved Kaggle notebook version were not captured; these reproducibility limits are stated below.
 
 ## Summary
 
@@ -19,7 +19,7 @@ These results come from one training seed per setting. Bootstrap intervals quant
 - 3,000-row ablation: 3,000 train examples, same 1,000-row validation set; 188 steps; training runtime 7,181.1 seconds (1 h 59 min 41 sec); train loss 0.1921; best validation loss 0.15085 (the final logged evaluation was 0.15100).
 - LoRA: targets `q_proj`, `k_proj`, `v_proj`, and `o_proj`; rank 8; alpha 16; dropout 0.05.
 - Sequence length 256; learning rate 1e-4; per-device batch size 1; gradient accumulation 8; gradient checkpointing; AdamW (`adamw_torch`). Checkpoint selection used validation loss, never test score.
-- **TO COMPLETE:** Record the Kaggle notebook version/commit and model revision. Preserve the executed notebook and its output logs.
+- The adapter metadata has `revision: null`; the base model was loaded by model ID without pinning a Hub commit. The exact source revision used during training cannot be recovered from the saved artifacts. The Kaggle notebook source is included in this repository, but its Kaggle saved-version identifier was not captured.
 
 ## Dataset audit and preparation
 
@@ -98,4 +98,4 @@ With one more week, inspect a stratified sample of noisy training labels, build 
 4. Select checkpoints by validation loss and generate test predictions only after selection.
 5. Run the same scorer for each prediction file. Save all configs, metrics JSON, predictions, logs, and model/data cards with the published repositories.
 
-**Before submission:** replace remaining `TO COMPLETE` items, preserve the Kaggle environment/version record, and ensure the report's commands match the published code and artifacts.
+**Before submission:** ensure the report's commands match the published code and artifacts, then submit the three public repository links and resume link through the assessment form.
