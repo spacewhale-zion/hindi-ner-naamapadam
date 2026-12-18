@@ -13,12 +13,13 @@ These results come from one training seed per setting. Bootstrap intervals quant
 - Dataset: `ai4bharat/naamapadam`, Hindi config `hi`.
 - Model: `Qwen/Qwen2.5-0.5B-Instruct`, 0.5B parameters, Apache-2.0.
 - Compute: Kaggle Notebook, Tesla T4 x2 accelerator option; training logs reported a Tesla T4 with 14.56 GiB visible VRAM. Training was FP16.
+- Environment reported by the Kaggle session: Python 3.13.16; PyTorch 2.11.0+cu130; Transformers 5.20.2; Datasets 3.6.0; PEFT 0.21.2; Accelerate 1.15.0.
 - Seed: 42 for both runs; one epoch each.
 - Full run: 12,000 train examples, 1,000 validation examples; 750 optimizer steps; training runtime 30,892.4 seconds (8 h 34 min 52 sec); train loss 0.1309; validation loss 0.11235.
 - 3,000-row ablation: 3,000 train examples, same 1,000-row validation set; 188 steps; training runtime 7,181.1 seconds (1 h 59 min 41 sec); train loss 0.1921; best validation loss 0.15085 (the final logged evaluation was 0.15100).
 - LoRA: targets `q_proj`, `k_proj`, `v_proj`, and `o_proj`; rank 8; alpha 16; dropout 0.05.
 - Sequence length 256; learning rate 1e-4; per-device batch size 1; gradient accumulation 8; gradient checkpointing; AdamW (`adamw_torch`). Checkpoint selection used validation loss, never test score.
-- **TO COMPLETE:** Record exact Kaggle Python, PyTorch, Transformers, PEFT, and Datasets versions from the run environment, plus the Kaggle notebook version/commit and model revision. Preserve the executed notebook and its output logs.
+- **TO COMPLETE:** Record the Kaggle notebook version/commit and model revision. Preserve the executed notebook and its output logs.
 
 ## Dataset audit and preparation
 

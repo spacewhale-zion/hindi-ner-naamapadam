@@ -22,7 +22,7 @@ The full run's 867-row test-set bootstrap interval is separated from the baselin
 
 ## Reproduce
 
-Run the Kaggle notebook in `kaggle/` with Internet and a GPU enabled. Use the exact dataset-library pin and PEFT compatibility note in the notebook instructions. After restoring dependencies, run the audit/preparation, baseline evaluation, training, and final evaluation in order. Never select checkpoints on test results.
+Run the Kaggle notebook in `kaggle/` with Internet and a GPU enabled. The recorded environment was Python 3.13.16, PyTorch 2.11.0+cu130, Transformers 5.20.2, Datasets 3.6.0, PEFT 0.21.2, and Accelerate 1.15.0. Use the exact dataset-library pin and PEFT compatibility note in the notebook instructions. After restoring dependencies, run the audit/preparation, baseline evaluation, training, and final evaluation in order. Never select checkpoints on test results.
 
 ## Remaining submission details
 
